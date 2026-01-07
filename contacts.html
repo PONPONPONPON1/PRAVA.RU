@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Документы РФ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Шапка */
+        .main-header {
+            background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .header-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .tagline {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        /* Навигация */
+        .desktop-nav {
+            background: white;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin: -30px auto 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            position: relative;
+            z-index: 100;
+            width: calc(100% - 30px);
+            max-width: 1170px;
+        }
+        
+        .desktop-nav a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #475569;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            min-width: 85px;
+            flex: 1;
+            max-width: 120px;
+        }
+        
+        .desktop-nav a i {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+        
+        .desktop-nav a span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        
+        .desktop-nav a:hover {
+            background-color: #f1f5f9;
+            color: #1e40af;
+        }
+        
+        .desktop-nav a.active {
+            background-color: #eff6ff;
+            color: #1e40af;
+            font-weight: 600;
+        }
+        
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #1e40af;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .btn-secondary:hover {
+            border-color: #3b82f6;
+            background-color: #f8fafc;
+        }
+        
+        /* Основной контент */
+        main {
+            padding: 20px 0 80px;
+        }
+        
+        /* Сетки */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+        
+        /* Карточки */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #1e293b;
+        }
+        
+        .card p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        
+        /* Контакты */
+        .contact-card {
+            text-align: center;
+            padding: 50px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.05) 0%, 
+                rgba(139, 92, 246, 0.05) 100%);
+            z-index: 1;
+        }
+        
+        .contact-card > * {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .telegram-icon {
+            font-size: 5rem;
+            color: #0088cc;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+        
+        .contact-info {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            border-left: 6px solid #3b82f6;
+        }
+        
+        /* FAQ */
+        .faq-item {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .faq-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faq-question {
+            color: #1e40af;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .faq-question i {
+            color: #3b82f6;
+            font-size: 1.5rem;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            padding: 5px 15px;
+            border-radius: 10px;
+            font-weight: 700;
+            color: #3b82f6;
+        }
+        
+        /* Футер */
+        .main-footer {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .footer-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+        
+        /* Мобильная навигация */
+        .mobile-nav-container {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+        }
+        
+        .nav-floating {
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #64748b;
+            padding: 10px;
+            flex: 1;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item span {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .nav-item.active {
+            color: #1d4ed8;
+            background-color: #eff6ff;
+        }
+        
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .delay-3 { animation-delay: 0.3s; opacity: 0; }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .desktop-nav {
+                display: none;
+            }
+            
+            .mobile-nav-container {
+                display: block;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .contact-card {
+                padding: 30px 20px;
+            }
+            
+            .telegram-icon {
+                font-size: 4rem;
+            }
+            
+            main {
+                padding-bottom: 100px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .contact-info {
+                padding: 20px;
+            }
+            
+            .faq-item {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <h1 class="animate-in">КОНТАКТЫ</h1>
+            <p class="tagline animate-in delay-1">
+                Только Telegram для вашей безопасности. Конфиденциальность и шифрование.
+            </p>
+            <div class="animate-in delay-2">
+                <a href="https://t.me/Alexandrromanov3" class="btn btn-primary" target="_blank">
+                    <i class="fab fa-telegram"></i>
+                    <span>Перейти в Telegram</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="desktop-nav container">
+        <a href="index.html">
+            <i class="fas fa-home"></i>
+            <span>Главная</span>
+        </a>
+        <a href="categories.html">
+            <i class="fas fa-id-card"></i>
+            <span>Права</span>
+        </a>
+        <a href="medical.html">
+            <i class="fas fa-file-medical"></i>
+            <span>Медсправки</span>
+        </a>
+        <a href="autoschool.html">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Автошкола</span>
+        </a>
+        <a href="reviews.html">
+            <i class="fas fa-star"></i>
+            <span>Отзывы</span>
+        </a>
+        <a href="order.html">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Заявка</span>
+        </a>
+        <a href="contacts.html" class="active">
+            <i class="fas fa-phone-alt"></i>
+            <span>Контакты</span>
+        </a>
+    </nav>
+
+    <main class="container">
+        <div class="contact-card card animate-in">
+            <div class="telegram-icon">
+                <i class="fab fa-telegram"></i>
+            </div>
+            <h2 style="color: #0088cc;">Telegram</h2>
+            <div style="
+                background: rgba(0, 136, 204, 0.1);
+                padding: 15px 30px;
+                border-radius: 50px;
+                display: inline-block;
+                margin: 20px 0;
+            ">
+                <span style="
+                    font-size: 1.5rem;
+                    font-weight: 800;
+                    color: #0088cc;
+                    font-family: 'Monaco', 'Courier New', monospace;
+                ">
+                    @Alexandrromanov3
+                </span>
+            </div>
+            <p style="font-size: 1.25rem; max-width: 600px; margin: 0 auto 30px;">
+                Отвечаем в течение <span class="highlight">5-15 минут</span> с 9:00 до 23:00 по московскому времени.
+            </p>
+            <a href="https://t.me/Alexandrromanov3" class="btn btn-primary" target="_blank" style="background: linear-gradient(135deg, #0088cc, #006699);">
+                <i class="fab fa-telegram"></i>
+                <span>Написать в Telegram</span>
+            </a>
+        </div>
+        
+        <div class="card animate-in delay-1">
+            <h3 style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
+                <i class="fas fa-shield-alt" style="color: #3b82f6;"></i>
+                Почему только Telegram?
+            </h3>
+            <p style="font-size: 1.2rem; margin-bottom: 30px;">
+                Братья и сестры, не думайте, что мы какие-то скрытные 😉. Все для 
+                <span class="highlight">ВАШЕЙ ЖЕ БЕЗОПАСНОСТИ И КОНФИДЕНЦИАЛЬНОСТИ</span>:
+            </p>
+            
+            <div class="grid grid-2" style="gap: 25px;">
+                <div class="contact-info">
+                    <h4 style="color: #3b82f6; margin-bottom: 15px;">
+                        <i class="fas fa-lock"></i> Шифрование
+                    </h4>
+                    <p>Телеграм шифрует переписку. Никто посторонний не получит доступ к вашим данным.</p>
+                </div>
+                
+                <div class="contact-info">
+                    <h4 style="color: #3b82f6; margin-bottom: 15px;">
+                        <i class="fas fa-user-secret"></i> Анонимность
+                    </h4>
+                    <p>Вам не нужно называть свой реальный номер. Создайте временный аккаунт — и все дела.</p>
+                </div>
+                
+                <div class="contact-info">
+                    <h4 style="color: #3b82f6; margin-bottom: 15px;">
+                        <i class="fas fa-trash-alt"></i> Удаление истории
+                    </h4>
+                    <p>После завершения сделки вы можете удалить всю переписку с обеих сторон. Никаких следов.</p>
+                </div>
+                
+                <div class="contact-info">
+                    <h4 style="color: #3b82f6; margin-bottom: 15px;">
+                        <i class="fas fa-bolt"></i> Скорость
+                    </h4>
+                    <p>Менеджеры всегда на связи. Не нужно ждать ответа по email сутки.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="animate-in delay-2" style="margin-top: 60px;">
+            <h2 style="text-align: center; margin-bottom: 40px;">
+                <i class="fas fa-question-circle" style="color: #3b82f6; margin-right: 15px;"></i>
+                Частые вопросы по связи
+            </h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-comment-dots"></i>
+                    Как начать диалог? Что написать?
+                </div>
+                <p>
+                    Просто напишите: <em>"Здравствуйте, интересует [услуга, например, права категории B]".</em> 
+                    Менеджер задаст уточняющие вопросы. Не пишите сразу все данные в первое сообщение!
+                </p>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Мне не приходит ответ в Telegram. Что делать?
+                </div>
+                <p>
+                    1. Проверьте, что написали на <strong>@Alexandrromanov3</strong> (осторожно с фейками!).<br>
+                    2. Если бот, возможно, заблокировал вас — просто напишите с другого аккаунта.<br>
+                    3. Подождите 30 минут в рабочее время. Иногда бывают задержки из-за наплыва заявок.
+                </p>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-user-times"></i>
+                    Можно ли встретиться лично в Москве (или другом городе)?
+                </div>
+                <p>
+                    Нет. И никогда не будет. <strong>Только удаленное оформление и доставка курьером.</strong> 
+                    Это принципиальная позиция для безопасности всех участников. Никаких офисов, встреч в подворотнях и т.д.
+                </p>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-user-check"></i>
+                    Как убедиться, что я пишу именно вам, а не мошенникам?
+                </div>
+                <p>
+                    Наш канал верифицирован. Проверьте, что в описании канала указан наш сайт (этот). 
+                    <strong>Мы никогда не просим предоплату на карту физлица.</strong> 
+                    Все расчеты — через безопасные схемы либо при получении.
+                </p>
+            </div>
+        </div>
+        
+        <div class="card animate-in delay-3" style="
+            margin-top: 80px;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(2, 132, 199, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        ">
+            <h3 style="color: #0369a1; display: flex; align-items: center; justify-content: center; gap: 15px;">
+                <i class="fas fa-shipping-fast"></i>
+                Доставка по всей России
+            </h3>
+            <p style="font-size: 1.25rem; margin: 20px auto 30px; max-width: 700px;">
+                Работаем с проверенными курьерскими службами (СДЭК, Boxberry). 
+                Документы приходят в непрозрачном запаянном конверте. 
+                Оплата — <span class="highlight">только при получении и проверке</span> 
+                (можно прямо на почте зайти на Госуслуги и проверить).
+            </p>
+            <p style="font-weight: 700; margin-top: 20px; color: #0369a1;">
+                Гарантия — это наша репутация. Читайте 
+                <a href="reviews.html" style="color: #ef4444; text-decoration: none;">отзывы</a> реальных людей.
+            </p>
+        </div>
+    </main>
+
+    <div class="mobile-nav-container">
+        <div class="nav-floating">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Главная</span>
+            </a>
+            <a href="categories.html" class="nav-item">
+                <i class="fas fa-id-card"></i>
+                <span>Права</span>
+            </a>
+            <a href="medical.html" class="nav-item">
+                <i class="fas fa-file-medical"></i>
+                <span>Справки</span>
+            </a>
+            <a href="contacts.html" class="nav-item active">
+                <i class="fas fa-phone-alt"></i>
+                <span>Контакты</span>
+            </a>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <h3>Документы РФ</h3>
+            <p>
+                Официальное оформление документов с 2023 года
+            </p>
+            <a href="https://t.me/Alexandrromanov3" class="btn btn-ghost" target="_blank">
+                <i class="fab fa-telegram"></i>
+                <span>Написать в Telegram</span>
+            </a>
+            <p>
+                &copy; 2023-2025 «Документы РФ». Все права защищены.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const animateElements = document.querySelectorAll('.animate-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animateElements.forEach(el => observer.observe(el));
+            
+            document.querySelectorAll('.desktop-nav a, .nav-item').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    document.querySelectorAll('.desktop-nav a, .nav-item').forEach(el => {
+                        el.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

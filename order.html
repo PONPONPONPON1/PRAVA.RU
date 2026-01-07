@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформить заявку - Документы РФ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Шапка */
+        .main-header {
+            background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .header-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .tagline {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        /* Навигация */
+        .desktop-nav {
+            background: white;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin: -30px auto 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            position: relative;
+            z-index: 100;
+            width: calc(100% - 30px);
+            max-width: 1170px;
+        }
+        
+        .desktop-nav a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #475569;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            min-width: 85px;
+            flex: 1;
+            max-width: 120px;
+        }
+        
+        .desktop-nav a i {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+        
+        .desktop-nav a span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        
+        .desktop-nav a:hover {
+            background-color: #f1f5f9;
+            color: #1e40af;
+        }
+        
+        .desktop-nav a.active {
+            background-color: #eff6ff;
+            color: #1e40af;
+            font-weight: 600;
+        }
+        
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #1e40af;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .btn-secondary:hover {
+            border-color: #3b82f6;
+            background-color: #f8fafc;
+        }
+        
+        /* Основной контент */
+        main {
+            padding: 20px 0 80px;
+        }
+        
+        /* Сетки */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        /* Карточки */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #1e293b;
+        }
+        
+        .card p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        
+        /* Выбор услуг */
+        .service-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .service-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-5px);
+        }
+        
+        .service-card.selected {
+            border-color: #3b82f6;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05));
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.1);
+        }
+        
+        .service-checkbox {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #3b82f6;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background: #3b82f6;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card.selected .service-checkbox {
+            opacity: 1;
+        }
+        
+        .service-price {
+            font-weight: 800;
+            color: #ef4444;
+            font-size: 1.3rem;
+            margin-top: 15px;
+            display: block;
+        }
+        
+        /* Заголовки секций */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 50px 0 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(226, 232, 240, 0.5);
+        }
+        
+        .section-title i {
+            font-size: 1.8rem;
+            color: #3b82f6;
+        }
+        
+        /* Итоговая цена */
+        #totalPrice {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #ef4444;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .selected-services {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            min-height: 60px;
+        }
+        
+        /* Формы */
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #475569;
+        }
+        
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+        
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        #telegramMessage {
+            width: 100%;
+            height: 250px;
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.9rem;
+            background: #f1f5f9;
+            resize: vertical;
+        }
+        
+        /* Футер */
+        .main-footer {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .footer-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+        
+        /* Мобильная навигация */
+        .mobile-nav-container {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+        }
+        
+        .nav-floating {
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #64748b;
+            padding: 10px;
+            flex: 1;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item span {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .nav-item.active {
+            color: #1d4ed8;
+            background-color: #eff6ff;
+        }
+        
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .delay-3 { animation-delay: 0.3s; opacity: 0; }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .desktop-nav {
+                display: none;
+            }
+            
+            .mobile-nav-container {
+                display: block;
+            }
+            
+            .service-selector {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                padding: 30px;
+            }
+            
+            #totalPrice {
+                font-size: 2.5rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            main {
+                padding-bottom: 100px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <h1 class="animate-in">ОФОРМИТЬ ЗАЯВКУ</h1>
+            <p class="tagline animate-in delay-1">
+                Выберите услуги, узнайте стоимость, отправьте заявку в Telegram
+            </p>
+            <div class="animate-in delay-2">
+                <button id="calculateBtn" class="btn btn-primary">
+                    <i class="fas fa-calculator"></i>
+                    <span>Рассчитать стоимость</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="desktop-nav container">
+        <a href="index.html">
+            <i class="fas fa-home"></i>
+            <span>Главная</span>
+        </a>
+        <a href="categories.html">
+            <i class="fas fa-id-card"></i>
+            <span>Права</span>
+        </a>
+        <a href="medical.html">
+            <i class="fas fa-file-medical"></i>
+            <span>Медсправки</span>
+        </a>
+        <a href="autoschool.html">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Автошкола</span>
+        </a>
+        <a href="reviews.html">
+            <i class="fas fa-star"></i>
+            <span>Отзывы</span>
+        </a>
+        <a href="order.html" class="active">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Заявка</span>
+        </a>
+        <a href="contacts.html">
+            <i class="fas fa-phone-alt"></i>
+            <span>Контакты</span>
+        </a>
+    </nav>
+
+    <main class="container">
+        <div class="card animate-in">
+            <h2>Выберите услуги</h2>
+            <p style="font-size: 1.25rem;">
+                Отметьте галочкой всё, что вам нужно. Можно выбрать несколько пунктов. 
+                Цена пересчитается автоматически.
+            </p>
+        </div>
+        
+        <!-- Водительские права -->
+        <div class="animate-in delay-1">
+            <div class="section-title">
+                <i class="fas fa-car"></i>
+                <h3>Водительские права</h3>
+            </div>
+            
+            <div class="service-selector">
+                <div class="service-card" data-name="Категория A, A1" data-price="65000">
+                    <div class="service-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <strong style="font-size: 1.2rem;">Категория A, A1</strong>
+                    <p style="color: #64748b; margin: 10px 0;">Мотоциклы, мопеды</p>
+                    <span class="service-price">75 000 руб.</span>
+                </div>
+                
+                <div class="service-card" data-name="Категория B" data-price="75000">
+                    <div class="service-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <strong style="font-size: 1.2rem;">Категория B</strong>
+                    <p style="color: #64748b; margin: 10px 0;">Легковые автомобили</p>
+                    <span class="service-price">85 000 руб.</span>
+                </div>
+                
+                <div class="service-card" data-name="Категория C, C1" data-price="95000">
+                    <div class="service-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <strong style="font-size: 1.2rem;">Категория C, C1</strong>
+                    <p style="color: #64748b; margin: 10px 0;">Грузовые автомобили</p>
+                    <span class="service-price">110 000 руб.</span>
+                </div>
+                
+                <div class="service-card" data-name="Категория D, D1" data-price="120000">
+                    <div class="service-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <strong style="font-size: 1.2rem;">Категория D, D1</strong>
+                    <p style="color: #64748b; margin: 10px 0;">Автобусы</p>
+                    <span class="service-price">140 000 руб.</span>
+                </div>
+                
+                <div class="service-card" data-name="Все категории" data-price="350000">
+                    <div class="service-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <strong style="font-size: 1.2rem;">ВСЕ КАТЕГОРИИ</strong>
+                    <p style="color: #64748b; margin: 10px 0;">Полный пакет A, B, C, D, E</p>
+                    <span class="service-price">400 000 руб.</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Медсправки -->
+        <div class="animate-in delay-2">
+            <div class="section-title">
+                <i class="fas fa-file-medical"></i>
+                <h3>Медицинские справки</h3>
+            </div>
+            
+            <div class="service-selector">
+                <div class="service-card" data-name="Медсправка 003-В/у (для прав)" data-price="25000">
+                    <div class="service-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <strong style="font-size: 1.2rem;">003-В/у для ГИБДД</strong>
+                    <p style="color: #64748b; margin: 10px 0;">Для водительских прав</p>
+                    <span class="service-price">25 000 руб.</span>
+                </div>
+                
+                <div class="service-card" data-name="Медсправка 002-О/у (для оружия)" data-price="35000">
+                    <div class="service-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <strong style="font-size: 1.2rem;">002-О/у для оружия</strong>
+                    <p style="color: #64748b; margin: 10px 0;">Для лицензии на оружие</p>
+                    <span class="service-price">35 000 руб.</span>
+                </div>
+                
+                <div class="service-card" data-name="Медсправка 086/у (для работы)" data-price="20000">
+                    <div class="service-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <strong style="font-size: 1.2rem;">086/у для работы</strong>
+                    <p style="color: #64748b; margin: 10px 0;">Для трудоустройства</p>
+                    <span class="service-price">20 000 руб.</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Автошкола -->
+        <div class="animate-in delay-3">
+            <div class="section-title">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>Диплом автошколы</h3>
+            </div>
+            
+            <div class="service-selector">
+                <div class="service-card" data-name="Диплом автошколы" data-price="50000">
+                    <div class="service-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <strong style="font-size: 1.2rem;">Диплом автошколы</strong>
+                    <p style="color: #64748b; margin: 10px 0;">Свидетельство об окончании</p>
+                    <span class="service-price">50 000 руб.</span>
+                </div>
+                
+                <div class="service-card" data-name="Комплекс 'Всё включено'" data-price="200000">
+                    <div class="service-checkbox">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <strong style="font-size: 1.2rem;">Комплекс «Всё включено»</strong>
+                    <p style="color: #64748b; margin: 10px 0;">Права + справка + диплом</p>
+                    <span class="service-price">от 200 000 руб.</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Контактные данные -->
+        <div class="card animate-in" style="margin-top: 60px;">
+            <h3 style="margin-bottom: 20px;">Ваши данные</h3>
+            <p style="color: #64748b; margin-bottom: 30px;">
+                <i class="fas fa-info-circle"></i> Эти данные нужны только для связи и оформления документов. После завершения сделки удаляем.
+            </p>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">ФИО (как в паспорте)</label>
+                    <input type="text" id="clientName" class="form-input" placeholder="Иванов Иван Иванович" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Номер телефона</label>
+                    <input type="tel" id="clientPhone" class="form-input" placeholder="+7 (XXX) XXX-XX-XX" required>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Город доставки</label>
+                    <input type="text" id="clientCity" class="form-input" placeholder="Москва" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Категория прав (если нужно)</label>
+                    <select id="clientCategory" class="form-select">
+                        <option value="">Не требуется</option>
+                        <option value="A">A, A1</option>
+                        <option value="B">B</option>
+                        <option value="C">C, C1</option>
+                        <option value="D">D, D1</option>
+                        <option value="E">BE, CE, DE</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Дополнительные пожелания</label>
+                <textarea id="clientComment" class="form-textarea" rows="4" placeholder="Особые требования, срочность, дополнительные услуги..."></textarea>
+            </div>
+        </div>
+        
+        <!-- Итоговая цена -->
+        <div class="card animate-in delay-1" style="
+            margin-top: 50px;
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.5), rgba(226, 232, 240, 0.5));
+            text-align: center;
+        ">
+            <h3>Итоговая стоимость</h3>
+            <div id="totalPrice">0 руб.</div>
+            <div class="selected-services" id="selectedServices">
+                Ничего не выбрано
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <button id="sendTelegramBtn" class="btn btn-primary" disabled style="min-width: 300px;">
+                    <i class="fab fa-telegram"></i>
+                    <span>Отправить заявку в Telegram</span>
+                </button>
+                <p style="margin-top: 15px; color: #64748b;">
+                    После нажатия откроется Telegram с готовым сообщением
+                </p>
+            </div>
+        </div>
+        
+        <!-- Важная информация -->
+        <div class="card animate-in delay-2" style="
+            margin-top: 60px;
+            background: linear-gradient(135deg, rgba(254, 243, 199, 0.3), rgba(252, 211, 77, 0.1));
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        ">
+            <h3 style="color: #92400e; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-lightbulb"></i>
+                Важная информация
+            </h3>
+            
+            <div class="grid" style="margin-top: 25px;">
+                <div>
+                    <h4 style="color: #92400e;">Схема оплаты</h4>
+                    <p style="margin-top: 15px;">
+                        1. <strong>30-50%</strong> — предоплата за бланки и начало работы<br>
+                        2. <strong>40-50%</strong> — после внесения в реестр и подтверждения<br>
+                        3. <strong>0-30%</strong> — при получении документов курьером
+                    </p>
+                </div>
+                <div>
+                    <h4 style="color: #92400e;">Сроки</h4>
+                    <p style="margin-top: 15px;">
+                        • Внесение в реестр: <strong>24-48 часов</strong><br>
+                        • Изготовление документов: <strong>1-2 дня</strong><br>
+                        • Доставка по России: <strong>3-5 дней</strong><br>
+                        • Общий срок: <strong>3-7 дней</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно с Telegram ссылкой -->
+    <div id="telegramModal" class="modal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: 15px; color: #3b82f6; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-paper-plane"></i>
+                Заявка сформирована!
+            </h3>
+            <p style="margin-bottom: 20px;">
+                Скопируйте текст ниже и отправьте его в наш Telegram: 
+                <strong style="color: #3b82f6;">@Alexandrromanov3</strong>
+            </p>
+            
+            <textarea id="telegramMessage" readonly></textarea>
+            
+            <p style="margin: 20px 0;">
+                Или нажмите кнопку ниже, чтобы перейти в Telegram с уже готовым сообщением:
+            </p>
+            
+            <a id="directTelegramLink" target="_blank" class="btn btn-primary" style="width: 100%;">
+                <i class="fab fa-telegram"></i>
+                <span>Открыть Telegram и отправить</span>
+            </a>
+            
+            <button id="closeModal" class="btn btn-ghost" style="width: 100%; margin-top: 15px;">
+                Закрыть окно
+            </button>
+        </div>
+    </div>
+
+    <div class="mobile-nav-container">
+        <div class="nav-floating">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Главная</span>
+            </a>
+            <a href="categories.html" class="nav-item">
+                <i class="fas fa-id-card"></i>
+                <span>Права</span>
+            </a>
+            <a href="medical.html" class="nav-item">
+                <i class="fas fa-file-medical"></i>
+                <span>Справки</span>
+            </a>
+            <a href="order.html" class="nav-item active">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Заявка</span>
+            </a>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <h3>Документы РФ</h3>
+            <p>
+                Официальное оформление документов с 2023 года
+            </p>
+            <a href="contacts.html" class="btn btn-ghost">
+                <i class="fab fa-telegram"></i>
+                <span>Написать в Telegram</span>
+            </a>
+            <p>
+                &copy; 2023-2025 «Документы РФ». Все права защищены.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Выбор услуг
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.classList.toggle('selected');
+                updateOrder();
+            });
+        });
+        
+        // Обновление заказа
+        function updateOrder() {
+            let total = 0;
+            let selected = [];
+            const selectedCards = document.querySelectorAll('.service-card.selected');
+            
+            selectedCards.forEach(card => {
+                const price = parseInt(card.dataset.price);
+                total += price;
+                selected.push(card.dataset.name);
+            });
+            
+            // Обновление цены
+            document.getElementById('totalPrice').textContent = 
+                total.toLocaleString('ru-RU') + ' руб.';
+            
+            // Обновление списка услуг
+            const servicesElement = document.getElementById('selectedServices');
+            if (selected.length > 0) {
+                servicesElement.innerHTML = selected.map(service => 
+                    `<div style="
+                        background: rgba(59, 130, 246, 0.1);
+                        padding: 8px 15px;
+                        border-radius: 10px;
+                        margin: 5px;
+                        display: inline-block;
+                        font-size: 0.9rem;
+                    ">${service}</div>`
+                ).join('');
+            } else {
+                servicesElement.textContent = 'Ничего не выбрано';
+            }
+            
+            // Активация кнопки
+            const sendBtn = document.getElementById('sendTelegramBtn');
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const city = document.getElementById('clientCity').value.trim();
+            
+            sendBtn.disabled = !(selected.length > 0 && name && phone && city);
+        }
+        
+        // Обновление при вводе данных
+        ['clientName', 'clientPhone', 'clientCity', 'clientComment', 'clientCategory'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateOrder);
+        });
+        
+        // Формирование сообщения для Telegram
+        function createTelegramMessage() {
+            const services = [];
+            document.querySelectorAll('.service-card.selected').forEach(card => {
+                const price = parseInt(card.dataset.price);
+                services.push(`• ${card.dataset.name} - ${price.toLocaleString()} руб.`);
+            });
+            
+            const total = document.getElementById('totalPrice').textContent;
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            const city = document.getElementById('clientCity').value;
+            const category = document.getElementById('clientCategory').value;
+            const comment = document.getElementById('clientComment').value;
+            
+            const message = `НОВАЯ ЗАЯВКА С САЙТА:\n\n` +
+                          `Услуги:\n${services.join('\n')}\n\n` +
+                          `Итого: ${total}\n\n` +
+                          `Данные клиента:\n` +
+                          `ФИО: ${name}\n` +
+                          `Телефон: ${phone}\n` +
+                          `Город: ${city}\n` +
+                          `${category ? `Категория прав: ${category}\n` : ''}` +
+                          `${comment ? `Комментарий: ${comment}\n` : 'Комментарий: нет\n'}\n` +
+                          `Дата: ${new Date().toLocaleString('ru-RU')}`;
+            
+            return encodeURIComponent(message);
+        }
+        
+        // Открытие модального окна
+        document.getElementById('sendTelegramBtn').addEventListener('click', () => {
+            const message = createTelegramMessage();
+            const telegramUrl = `https://t.me/Alexandrromanov3?text=${message}`;
+            
+            document.getElementById('telegramMessage').value = decodeURIComponent(message);
+            document.getElementById('directTelegramLink').href = telegramUrl;
+            document.getElementById('telegramModal').style.display = 'flex';
+        });
+        
+        // Закрытие модального окна
+        document.getElementById('closeModal').addEventListener('click', () => {
+            document.getElementById('telegramModal').style.display = 'none';
+        });
+        
+        // Закрытие по клику вне окна
+        document.getElementById('telegramModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('telegramModal')) {
+                document.getElementById('telegramModal').style.display = 'none';
+            }
+        });
+        
+        // Кнопка рассчитать
+        document.getElementById('calculateBtn').addEventListener('click', () => {
+            document.querySelector('.service-selector').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        });
+        
+        // Инициализация
+        updateOrder();
+    </script>
+</body>
+</html>

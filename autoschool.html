@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Диплом автошколы - Документы РФ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Шапка */
+        .main-header {
+            background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .header-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .tagline {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        /* Навигация */
+        .desktop-nav {
+            background: white;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin: -30px auto 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            position: relative;
+            z-index: 100;
+            width: calc(100% - 30px);
+            max-width: 1170px;
+        }
+        
+        .desktop-nav a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #475569;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            min-width: 85px;
+            flex: 1;
+            max-width: 120px;
+        }
+        
+        .desktop-nav a i {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+        
+        .desktop-nav a span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        
+        .desktop-nav a:hover {
+            background-color: #f1f5f9;
+            color: #1e40af;
+        }
+        
+        .desktop-nav a.active {
+            background-color: #eff6ff;
+            color: #1e40af;
+            font-weight: 600;
+        }
+        
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #1e40af;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .btn-secondary:hover {
+            border-color: #3b82f6;
+            background-color: #f8fafc;
+        }
+        
+        /* Основной контент */
+        main {
+            padding: 20px 0 80px;
+        }
+        
+        /* Сетки */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+        
+        /* Карточки */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #1e293b;
+        }
+        
+        .card p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        
+        /* Пакеты услуг */
+        .package-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .package-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        .price-tag {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ef4444;
+        }
+        
+        .package-features {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0;
+        }
+        
+        .package-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+            position: relative;
+            padding-left: 35px;
+        }
+        
+        .package-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .package-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        /* Цели */
+        .target-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .target-item {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        /* Футер */
+        .main-footer {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .footer-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+        
+        /* Мобильная навигация */
+        .mobile-nav-container {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+        }
+        
+        .nav-floating {
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #64748b;
+            padding: 10px;
+            flex: 1;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item span {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .nav-item.active {
+            color: #1d4ed8;
+            background-color: #eff6ff;
+        }
+        
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .delay-3 { animation-delay: 0.3s; opacity: 0; }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .desktop-nav {
+                display: none;
+            }
+            
+            .mobile-nav-container {
+                display: block;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            main {
+                padding-bottom: 100px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <h1 class="animate-in">ДИПЛОМ АВТОШКОЛЫ</h1>
+            <p class="tagline animate-in delay-1">
+                Официальное свидетельство для сдачи экзамена в ГИБДД. Без обучения.
+            </p>
+            <div class="animate-in delay-2">
+                <a href="order.html" class="btn btn-primary">
+                    <i class="fas fa-bolt"></i>
+                    <span>Оформить заявку</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="desktop-nav container">
+        <a href="index.html">
+            <i class="fas fa-home"></i>
+            <span>Главная</span>
+        </a>
+        <a href="categories.html">
+            <i class="fas fa-id-card"></i>
+            <span>Права</span>
+        </a>
+        <a href="medical.html">
+            <i class="fas fa-file-medical"></i>
+            <span>Медсправки</span>
+        </a>
+        <a href="autoschool.html" class="active">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Автошкола</span>
+        </a>
+        <a href="reviews.html">
+            <i class="fas fa-star"></i>
+            <span>Отзывы</span>
+        </a>
+        <a href="order.html">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Заявка</span>
+        </a>
+        <a href="contacts.html">
+            <i class="fas fa-phone-alt"></i>
+            <span>Контакты</span>
+        </a>
+    </nav>
+
+    <main class="container">
+        <div class="card animate-in">
+            <h2>Получите диплом автошколы за 2 дня</h2>
+            <p style="font-size: 1.25rem;">
+                Диплом выдается от аккредитованной автошколы, действующей по лицензии Министерства образования. 
+                Документ вносится в реестр и имеет уникальный номер. Необходим для самостоятельной сдачи экзамена в ГИБДД.
+            </p>
+        </div>
+        
+        <div class="grid grid-2 animate-in delay-1">
+            <div class="card package-card">
+                <div style="font-size: 2.5rem; color: #8b5cf6; margin-bottom: 15px;">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Диплом автошколы</h3>
+                <p style="margin: 15px 0 25px;">
+                    Свидетельство об окончании профессиональной подготовки по программе «Водитель транспортного средства».
+                </p>
+                <div class="price-tag">60 000 руб.</div>
+                <ul class="package-features">
+                    <li>Бланк Гознак с защитой</li>
+                    <li>Регистрационный номер в реестре</li>
+                    <li>Печати и подписи директора</li>
+                    <li>Приложение с часами обучения</li>
+                </ul>
+                <a href="order.html?product=DIPLOMA" class="btn btn-secondary">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Заказать диплом</span>
+                </a>
+            </div>
+            
+            <div class="card package-card">
+                <div class="package-badge">ПОПУЛЯРНО</div>
+                <div style="font-size: 2.5rem; color: #f59e0b; margin-bottom: 15px;">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h3>Комплекс «Всё включено»</h3>
+                <p style="margin: 15px 0 25px;">
+                    Полный пакет документов для получения водительского удостоверения без посещения экзаменов.
+                </p>
+                <div class="price-tag">от 220 000 руб.</div>
+                <ul class="package-features">
+                    <li>Диплом автошколы</li>
+                    <li>Медсправка 003-В/у</li>
+                    <li>Водительские права любой категории</li>
+                    <li>Гарантия согласованности документов</li>
+                    <li>Скидка 15% от общей стоимости</li>
+                </ul>
+                <a href="order.html?product=COMPLEX" class="btn btn-primary">
+                    <i class="fas fa-calculator"></i>
+                    <span>Рассчитать стоимость</span>
+                </a>
+            </div>
+        </div>
+        
+        <div class="grid animate-in delay-2" style="margin-top: 60px;">
+            <div class="card">
+                <h3><i class="fas fa-user-check" style="color: #3b82f6; margin-right: 10px;"></i> Для кого этот диплом?</h3>
+                <div class="target-list">
+                    <span class="target-item">Умеете водить, нет времени на автошколу</span>
+                    <span class="target-item">Восстановление утерянного документа</span>
+                    <span class="target-item">Обмен иностранных прав на российские</span>
+                    <span class="target-item">Работа в такси, курьерской службе</span>
+                    <span class="target-item">Не сдали экзамены в автошколе</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-sync-alt" style="color: #3b82f6; margin-right: 10px;"></i> Процесс получения</h3>
+                <ol style="padding-left: 20px; margin: 25px 0;">
+                    <li style="margin-bottom: 20px; padding-left: 10px;">
+                        <strong>Заявка</strong> — оставляете данные, выбираете услугу
+                    </li>
+                    <li style="margin-bottom: 20px; padding-left: 10px;">
+                        <strong>Оплата 50%</strong> — за бланк и оформление документов
+                    </li>
+                    <li style="margin-bottom: 20px; padding-left: 10px;">
+                        <strong>Изготовление</strong> — 24-48 часов, присылаем фото диплома
+                    </li>
+                    <li style="margin-bottom: 20px; padding-left: 10px;">
+                        <strong>Оплата 50%</strong> — после подтверждения готовности
+                    </li>
+                    <li style="padding-left: 10px;">
+                        <strong>Доставка</strong> — 3-5 дней по всей России
+                    </li>
+                </ol>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-shield-alt" style="color: #10b981; margin-right: 10px;"></i> Гарантии</h3>
+                <ul style="list-style: none; padding: 0; margin: 25px 0;">
+                    <li style="padding: 12px 0; border-bottom: 1px solid rgba(226, 232, 240, 0.5);">
+                        <i class="fas fa-university" style="color: #10b981; margin-right: 10px;"></i>
+                        Диплом от реальной автошколы с лицензией
+                    </li>
+                    <li style="padding: 12px 0; border-bottom: 1px solid rgba(226, 232, 240, 0.5);">
+                        <i class="fas fa-database" style="color: #10b981; margin-right: 10px;"></i>
+                        Внесение в реестр образовательных учреждений
+                    </li>
+                    <li style="padding: 12px 0; border-bottom: 1px solid rgba(226, 232, 240, 0.5);">
+                        <i class="fas fa-search" style="color: #10b981; margin-right: 10px;"></i>
+                        Возможность проверить через сайт автошколы
+                    </li>
+                    <li style="padding: 12px 0; border-bottom: 1px solid rgba(226, 232, 240, 0.5);">
+                        <i class="fas fa-car" style="color: #10b981; margin-right: 10px;"></i>
+                        Принимается в любом отделении ГИБДД России
+                    </li>
+                    <li style="padding: 12px 0;">
+                        <i class="fas fa-user-secret" style="color: #10b981; margin-right: 10px;"></i>
+                        Конфиденциальность — ваши данные защищены
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card animate-in delay-3" style="
+            margin-top: 80px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        ">
+            <h3 style="color: #7c3aed;">Сомневаетесь?</h3>
+            <p style="font-size: 1.25rem; margin: 20px auto 30px; max-width: 700px;">
+                Почитайте отзывы реальных клиентов, которые уже получили дипломы и сдали экзамены в ГИБДД. 
+                Мы работаем с 2023 года и дорожим своей репутацией.
+            </p>
+            <a href="reviews.html" class="btn btn-primary" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                <i class="fas fa-star"></i>
+                <span>Читать отзывы</span>
+            </a>
+        </div>
+    </main>
+
+    <div class="mobile-nav-container">
+        <div class="nav-floating">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Главная</span>
+            </a>
+            <a href="categories.html" class="nav-item">
+                <i class="fas fa-id-card"></i>
+                <span>Права</span>
+            </a>
+            <a href="medical.html" class="nav-item">
+                <i class="fas fa-file-medical"></i>
+                <span>Справки</span>
+            </a>
+            <a href="autoschool.html" class="nav-item active">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Автошкола</span>
+            </a>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <h3>Документы РФ</h3>
+            <p>
+                Официальное оформление документов с 2023 года
+            </p>
+            <a href="contacts.html" class="btn btn-ghost">
+                <i class="fab fa-telegram"></i>
+                <span>Написать в Telegram</span>
+            </a>
+            <p>
+                &copy; 2023-2025 «Документы РФ». Все права защищены.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const animateElements = document.querySelectorAll('.animate-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animateElements.forEach(el => observer.observe(el));
+            
+            document.querySelectorAll('.desktop-nav a, .nav-item').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    document.querySelectorAll('.desktop-nav a, .nav-item').forEach(el => {
+                        el.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

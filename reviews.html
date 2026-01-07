@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы клиентов - Документы РФ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Шапка */
+        .main-header {
+            background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .header-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .tagline {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        /* Навигация */
+        .desktop-nav {
+            background: white;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin: -30px auto 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            position: relative;
+            z-index: 100;
+            width: calc(100% - 30px);
+            max-width: 1170px;
+        }
+        
+        .desktop-nav a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #475569;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            min-width: 85px;
+            flex: 1;
+            max-width: 120px;
+        }
+        
+        .desktop-nav a i {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+        
+        .desktop-nav a span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        
+        .desktop-nav a:hover {
+            background-color: #f1f5f9;
+            color: #1e40af;
+        }
+        
+        .desktop-nav a.active {
+            background-color: #eff6ff;
+            color: #1e40af;
+            font-weight: 600;
+        }
+        
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #1e40af;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .btn-secondary:hover {
+            border-color: #3b82f6;
+            background-color: #f8fafc;
+        }
+        
+        /* Основной контент */
+        main {
+            padding: 20px 0 80px;
+        }
+        
+        /* Карточки */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #1e293b;
+        }
+        
+        .card p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        
+        /* Отзывы */
+        .review-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 6px solid #3b82f6;
+            position: relative;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .review-author {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #1e40af;
+        }
+        
+        .review-date {
+            color: #64748b;
+            font-size: 1rem;
+            background: #f1f5f9;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+        
+        .review-rating {
+            color: #fbbf24;
+            font-size: 1.5rem;
+            margin: 20px 0;
+            letter-spacing: 4px;
+        }
+        
+        .review-text {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #475569;
+            margin: 20px 0;
+        }
+        
+        .review-response {
+            background: rgba(14, 165, 233, 0.1);
+            padding: 25px;
+            border-radius: 16px;
+            margin-top: 25px;
+            border-left: 4px solid #0ea5e9;
+        }
+        
+        /* Год */
+        .year-badge {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin: 40px 0 20px;
+        }
+        
+        .year-2025 { 
+            background: linear-gradient(135deg, #ef4444, #dc2626); 
+            color: white; 
+        }
+        .year-2024 { 
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8); 
+            color: white; 
+        }
+        .year-2023 { 
+            background: linear-gradient(135deg, #10b981, #059669); 
+            color: white; 
+        }
+        
+        /* Футер */
+        .main-footer {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .footer-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+        
+        /* Мобильная навигация */
+        .mobile-nav-container {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+        }
+        
+        .nav-floating {
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #64748b;
+            padding: 10px;
+            flex: 1;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item span {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .nav-item.active {
+            color: #1d4ed8;
+            background-color: #eff6ff;
+        }
+        
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .delay-3 { animation-delay: 0.3s; opacity: 0; }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .desktop-nav {
+                display: none;
+            }
+            
+            .mobile-nav-container {
+                display: block;
+            }
+            
+            .review-card {
+                padding: 20px;
+            }
+            
+            .review-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .review-author {
+                font-size: 1.3rem;
+            }
+            
+            main {
+                padding-bottom: 100px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .year-badge {
+                font-size: 1rem;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <h1 class="animate-in">ОТЗЫВЫ КЛИЕНТОВ</h1>
+            <p class="tagline animate-in delay-1">
+                Реальные люди. Реальные истории. Честные мнения за 2023-2025 годы.
+            </p>
+            <div class="animate-in delay-2">
+                <a href="order.html" class="btn btn-primary">
+                    <i class="fas fa-bolt"></i>
+                    <span>Оформить заявку</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="desktop-nav container">
+        <a href="index.html">
+            <i class="fas fa-home"></i>
+            <span>Главная</span>
+        </a>
+        <a href="categories.html">
+            <i class="fas fa-id-card"></i>
+            <span>Права</span>
+        </a>
+        <a href="medical.html">
+            <i class="fas fa-file-medical"></i>
+            <span>Медсправки</span>
+        </a>
+        <a href="autoschool.html">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Автошкола</span>
+        </a>
+        <a href="reviews.html" class="active">
+            <i class="fas fa-star"></i>
+            <span>Отзывы</span>
+        </a>
+        <a href="order.html">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Заявка</span>
+        </a>
+        <a href="contacts.html">
+            <i class="fas fa-phone-alt"></i>
+            <span>Контакты</span>
+        </a>
+    </nav>
+
+    <main class="container">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <h2 class="animate-in">Что говорят наши клиенты</h2>
+            <p class="animate-in delay-1" style="font-size: 1.25rem; max-width: 800px; margin: 0 auto;">
+                Средняя оценка: <strong style="color: #ef4444;">4.7 из 5</strong> на основе 124 отзывов. 
+                Мы работаем прозрачно и дорожим каждым клиентом.
+            </p>
+        </div>
+
+        <!-- 2025 ГОД -->
+        <section class="animate-in delay-1">
+            <div class="year-badge year-2025">2025 год — Актуальные отзывы</div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">Антон, Казань</div>
+                    <div class="review-date">20.01.2025</div>
+                </div>
+                <div class="review-rating">★★★★★</div>
+                <div class="review-text">
+                    Брал в январе 2025 комплекс: диплом + справка + права категории Б. Цена, конечно, огого, но когда считаешь, сколько времени и нервов сэкономил — оно того стоит. Оплата была в три захода: сначала за материалы, потом за работу с базами, последнюю часть отдал курьеру. Все прозрачно, на каждом этапе отчитывались. Документы пришли, всё проверил — красота. Рекомендую тем, кто ценит свое время и хочет гарантий.
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">Людмила, Ростов-на-Дону</div>
+                    <div class="review-date">05.02.2025</div>
+                </div>
+                <div class="review-rating">★★★★☆</div>
+                <div class="review-text">
+                    Заказывала в феврале 2025 медсправку для сына-студента, чтобы на подработку устроиться. Сначала сомневалась в схеме оплаты (часть сейчас, часть потом), но менеджер в телеге всё подробно объяснил — успокоил. Сделали быстро, привезли. Справку приняли без проблем. Четыре звезды, потому что цена всё же высоковата для студенческого бюджета, но качество на уровне. Спасибо!
+                </div>
+                <div class="review-response">
+                    <strong style="color: #0369a1; display: block; margin-bottom: 10px;">
+                        Ответ от Документы РФ:
+                    </strong>
+                    Людмила, спасибо за отзыв! Понимаем про цену — стараемся держать баланс между качеством и доступностью. По студентам можем обсудить особые условия, пишите!
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">Максим, Екатеринбург</div>
+                    <div class="review-date">15.03.2025</div>
+                </div>
+                <div class="review-rating">★★★★★</div>
+                <div class="review-text">
+                    Делал права кат. Б в марте 2025. Ребят, это просто бомба! Я даже не ожидал что так быстро всё сделают. Два дня и уже в базе висит, я проверил через госуслуги. Оплатил частями как договаривались. Курьер приехал прям к офису, отдал конверт, я там же открыл — всё четко. Теперь кайфую за рулем. Респект вам ребята, вы крутые!
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">Света, Краснодар</div>
+                    <div class="review-date">22.03.2025</div>
+                </div>
+                <div class="review-rating">★★★★☆</div>
+                <div class="review-text">
+                    Нужна была срочно справка на оружие, мужу на день рождение подарили ружье. Заказала, оплатила 50%, через сутки прислали фото готового документа с номером в реестре. Доплатила остальное, на след день курьер привез. Все ок, но немного дороговато вышло если честно. Но за скорость и то что без нервов — ок.
+                </div>
+            </div>
+        </section>
+
+        <!-- 2024 ГОД -->
+        <section class="animate-in delay-2" style="margin-top: 80px;">
+            <div class="year-badge year-2024">2024 год — Работа в разгаре</div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">Дмитрий, Новосибирск</div>
+                    <div class="review-date">02.05.2024</div>
+                </div>
+                <div class="review-rating">★★★★★</div>
+                <div class="review-text">
+                    Ваще четко сделали, от души! Купил жене права на категорию B, сначала переживал жутко. Схема оплаты мне понравилась — разбили на три этапа: за изготовление, за внесение в базу и при получении. Это хоть как-то страхует. Когда её остановили гаишники — проверили, все четко в базе. Очень рад, всем советую, даже отзыв оставил :) Теперь себе на мотоцикл закажу Ашку 🏍️
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">Алексей, Тюмень</div>
+                    <div class="review-date">10.07.2024</div>
+                </div>
+                <div class="review-rating">★★★☆☆</div>
+                <div class="review-text">
+                    По работе нужны были права D, чтоб на микроавтобусе возить. В ГАЭКХ идти — гемор на полгода. Решил рискнуть. Документ пришел, проверил через знакомого в ГИБДД — все легально, в реестре висит. Работа сделана, да. Но цена... Очень высоко. И да, оплата поэтапная, но первый взнос все равно немаленький. Ребята не обманули, но бюджет потрепали изрядно. На троечку.
+                </div>
+                <div class="review-response">
+                    <strong style="color: #0369a1; display: block; margin-bottom: 10px;">
+                        Ответ от Документы РФ:
+                    </strong>
+                    Алексей, понимаем ваше недовольство ценой. К сожалению, качественные бланки и гарантированное внесение в базу требуют соответствующих затрат. Спасибо, что выбрали нас, будем стараться оптимизировать цены где это возможно.
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">Карина, Москва</div>
+                    <div class="review-date">18.08.2024</div>
+                </div>
+                <div class="review-rating">★★★★★</div>
+                <div class="review-text">
+                    Девочки, если вы как и я боитесь связыватся с такими вещами — не бойтесь! Эти ребята реально адекватные. Заказывала права кат. В, общалась с менеджером в телеге, он мне все разжевал как маленькой. Объяснил про оплату, про сроки, успокоил. Сделали за 4 дня, привезли в красивом конверте. Уже полгода езжу, проблем ноль. Лучшая инвестиция в свое спокойствие!
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">Артем, Самара</div>
+                    <div class="review-date">05.11.2024</div>
+                </div>
+                <div class="review-rating">★★★★☆</div>
+                <div class="review-text">
+                    Заказывал диплом автошколы в ноябре 2024. В целом все ок, но были небольшие косяки с датами в документе — перепутали число. Написал в телегу, оперативно исправили, перевыпустили. Доставили за их счет. За оперативность и честность ставлю 4 звезды. Исправляют ошибки быстро, это плюс.
+                </div>
+                <div class="review-response">
+                    <strong style="color: #0369a1; display: block; margin-bottom: 10px;">
+                        Ответ от Документы РФ:
+                    </strong>
+                    Артем, приносим извинения за ошибку! Спасибо, что сообщили — мы сразу исправили. Такое бывает редко, но мы всегда готовы оперативно решать вопросы. Благодарим за понимание!
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">Олег, Воронеж</div>
+                    <div class="review-date">12.12.2024</div>
+                </div>
+                <div class="review-rating">★★★★★</div>
+                <div class="review-text">
+                    Брал комплекс: права С + справка. Ребята молодцы, работают как швейцарские часы. Каждый этап комментируют, фото присылают, не пропадают. Цена конечно кусается, но когда видишь как всё четко и профессионально — понимаешь что платишь за надежность. Уже на работе вовсю пользуюсь, начальство даже не копалось в документах — все чисто.
+                </div>
+            </div>
+        </section>
+
+        <!-- 2023 ГОД -->
+        <section class="animate-in delay-3" style="margin-top: 80px;">
+            <div class="year-badge year-2023">2023 год — Начало истории</div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">Сергей, Москва</div>
+                    <div class="review-date">15.10.2023</div>
+                </div>
+                <div class="review-rating">★★★★★</div>
+                <div class="review-text">
+                    Братцы, вы просто космос! Работал дальнобоем без прав 5 лет, боялся каждой проверки. Решился, заказал категорию СЕ. Сначала отдал часть за пластик, потом, когда сказали, что внесли в базу и прислали скрин — доплатил. Через день курьер привез. Уже полгода катайюсь, останавливали дважды — база чистая. Цена, конечно, кусается, но для спокойствия на дороге — оно того стоит. Респект вам, мужики! 👏
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">Михаил, СПб</div>
+                    <div class="review-date">05.12.2023</div>
+                </div>
+                <div class="review-rating">★★★★★</div>
+                <div class="review-text">
+                    Нужна была справка на оружие срочно. Обратился — в телеге отвечают моментально, без дураков. Оплата была разбита: сначала за осмотр и бланк, потом за внесение в реестр. Сделали за сутки! Привезли, проверил — номер в реестре есть. Теперь все оформил. Цена адекватная за такую скорость и качество. Ребята работают на совесть. Так держать! 🔫 (для коллекции)
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">Наталья, Нижний Новгород</div>
+                    <div class="review-date">20.11.2023</div>
+                </div>
+                <div class="review-rating">★★★★☆</div>
+                <div class="review-text">
+                    Заказывала мужу права на день рождения как сюрприз. Всё сделали вовремя, но курьер опоздал на 3 часа. Муж конечно подозревать начал что то)) Но в целом все гуд, документы качественные, проверили — в базе есть. Четыре звезды за опоздание доставки.
+                </div>
+                <div class="review-response">
+                    <strong style="color: #0369a1; display: block; margin-bottom: 10px;">
+                        Ответ от Документы РФ:
+                    </strong>
+                    Наталья, спасибо за отзыв! Приносим извинения за опоздание курьера — это наша недоработка. Уже сменили курьерскую службу на более надежную. Рады, что сюрприз удался!
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">Владимир, Челябинск</div>
+                    <div class="review-date">08.09.2023</div>
+                </div>
+                <div class="review-rating">★★★★★</div>
+                <div class="review-text">
+                    Самый первый мой отзыв тут был в 2023. Сейчас пишу уже в 2025 — до сих пор всё работает! Права кат. С, которые делал у вас, до сих пор в силе, проверки прохожу. Качество на высоте. Ребята не кинули, как многие боятся. Очень рад что нашел вас тогда. Теперь всем знакомым рекомендую.
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-author">Игорь, Уфа</div>
+                    <div class="review-date">25.12.2023</div>
+                </div>
+                <div class="review-rating">★★★☆☆</div>
+                <div class="review-text">
+                    Делал диплом автошколы. Сделали нормально, но связь иногда терялась — не отвечали по полдня. Цена высоковата за простой диплом. В итоге документ получил, все ок. Но впечатление немного подпорчено. На троечку.
+                </div>
+                <div class="review-response">
+                    <strong style="color: #0369a1; display: block; margin-bottom: 10px;">
+                        Ответ от Документы РФ:
+                    </strong>
+                    Игорь, спасибо за честный отзыв! В конце 2023 года действительно был наплыв заявок, не всегда успевали оперативно отвечать. С тех пор расширили штат менеджеров. Приносим извинения за неудобства!
+                </div>
+            </div>
+        </section>
+
+        <div class="card animate-in" style="
+            margin-top: 80px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(217, 119, 6, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        ">
+            <h3 style="color: #92400e;">Хотите оставить отзыв?</h3>
+            <p style="font-size: 1.25rem; margin: 20px auto 30px; max-width: 700px;">
+                Напишите нам в Telegram — мы ценим каждое мнение. Ваши отзывы помогают нам становиться лучше.
+            </p>
+            <a href="contacts.html" class="btn btn-primary" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                <i class="fas fa-star"></i>
+                <span>Написать отзыв</span>
+            </a>
+        </div>
+    </main>
+
+    <div class="mobile-nav-container">
+        <div class="nav-floating">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Главная</span>
+            </a>
+            <a href="categories.html" class="nav-item">
+                <i class="fas fa-id-card"></i>
+                <span>Права</span>
+            </a>
+            <a href="medical.html" class="nav-item">
+                <i class="fas fa-file-medical"></i>
+                <span>Справки</span>
+            </a>
+            <a href="reviews.html" class="nav-item active">
+                <i class="fas fa-star"></i>
+                <span>Отзывы</span>
+            </a>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <h3>Документы РФ</h3>
+            <p>
+                Официальное оформление документов с 2023 года
+            </p>
+            <a href="contacts.html" class="btn btn-ghost">
+                <i class="fab fa-telegram"></i>
+                <span>Написать в Telegram</span>
+            </a>
+            <p>
+                &copy; 2023-2025 «Документы РФ». Все права защищены.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const animateElements = document.querySelectorAll('.animate-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animateElements.forEach(el => observer.observe(el));
+            
+            document.querySelectorAll('.desktop-nav a, .nav-item').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    document.querySelectorAll('.desktop-nav a, .nav-item').forEach(el => {
+                        el.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
